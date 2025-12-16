@@ -1,10 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Fylo data storage component</title>
+
 </head>
+
 <body>
-$END$
+<main>
+    <section class="storage-component">
+        <header class="storage-header">
+            <img src="images/logo.svg" alt="Fylo logo" class="logo" draggable="false">
+
+            <div class="storage-actions">
+                <label for="file-upload" class="action-icon">
+                    <img src="images/icon-document.svg" alt="icon-document" draggable="false">
+                </label>
+                <input type="file" name="file" id="file-upload">
+
+                <label for="folder-upload" class="action-icon">
+                    <img src="images/icon-folder.svg" alt="icon-folder" draggable="false">
+                </label>
+                <input type="file" name="file" id="folder-upload">
+
+                <label for="upload-icon" class="action-icon">
+                    <img src="images/icon-upload.svg" alt="icon-upload" draggable="false">
+                </label>
+                <input type="file" name="file" id="upload-icon">
+            </div>
+        </header>
+
+        <section class="storage-info">
+            <p class="used-storage-text">You’ve used <span>815 GB</span> of your storage</p>
+
+            <div class="storage-bar">
+                <input type="range" name="range" id="storage-range" min="0" max="1000" value="815" disabled />
+                <div class="range-labels">
+                    <span>0 GB</span>
+                    <span>1000 GB</span>
+                </div>
+            </div>
+
+            <div class="storage-left">
+                <h2 class="storage-left-number">185 <span>GB Left</span></h2>
+            </div>
+        </section>
+    </section>
+</main>
 </body>
+
 </html>

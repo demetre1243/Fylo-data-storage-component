@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Raleway", sans-serif;
+}
+
+body {
+    width: 100%;
+    min-height: 100dvh;
+    background: hsl(229, 57%, 11%) url("images/bg-mobile.png") no-repeat bottom left / cover;
+    color: hsl(243, 100%, 93%);
+    font-size: 0.875rem;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    padding: clamp(1rem, 0.5146rem + 3.8835vw, 2rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.storage-component {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.storage-header,
+.storage-info {
+    width: 100%;
+    background-color: hsl(228, 56%, 26%);
+    padding: 2.5rem;
+    border-radius: 0.5rem 100px 0.5rem 0.5rem;
+}
+
+.storage-actions {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.storage-actions label {
+    cursor: pointer;
+    padding: 1rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: hsl(229, 57%, 11%);
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.storage-actions label:hover {
+    background-color: hsl(228, 56%, 26%);
+}
+
+.storage-actions input {
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.storage-info {
+    border-radius: 0.5rem;
+    margin-bottom: 4rem;
+    padding: 2.5rem 2.5rem 4rem;
+    text-align: center;
+    position: relative;
+}
+
+.used-storage-text span {
+    font-weight: 700;
+}
+
+input[type="range"] {
+    margin: 1rem 0 0.5rem 0;
+    width: 100%;
+    appearance: none;
+    outline: none;
+    background: hsl(229, 57%, 11%);
+    border: 4px solid hsl(229, 57%, 11%);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+}
+
+input[type="range"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 81.5%;
+    background: linear-gradient(
+            to right,
+            hsl(6, 100%, 80%),
+            hsl(335, 100%, 65%)
+    );
+    border-radius: 100px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 15px;
+    width: 15px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid hsl(335, 100%, 65%);
+    position: relative;
+    z-index: 2;
+}
+
+input[type="range"]::-moz-range-thumb {
+    height: 15px;
+    width: 15px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid hsl(335, 100%, 65%);
+    position: relative;
+    z-index: 2;
+}
+
+.range-labels {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.range-labels span {
+    font-weight: 700;
+}
+
+.storage-left {
+    width: max-content;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    color: hsl(229, 57%, 11%);
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    transform: translate(-50%, 50%);
+}
+
+.storage-left-number {
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.storage-left-number span {
+    font-size: 0.875rem;
+    color: hsl(229, 7%, 55%);
+}
+
+footer {
+    padding: 2rem;
+    text-align: center;
+}
+
+footer a {
+    color: inherit;
+}
+
+@media (min-width: 768px) {
+    .storage-component {
+        max-width: 1024px;
+        flex-direction: row;
+        align-items: end;
+    }
+
+    .storage-header {
+        width: 40%;
+    }
+
+    .storage-info {
+        width: 60%;
+        margin-bottom: 0;
+        padding: 2.5rem;
+    }
+
+    .storage-left {
+        bottom: 80%;
+        right: 2.5rem;
+        transform: translate(0, 0);
+    }
+
+    .storage-left::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateY(90%);
+        z-index: -1;
+        background-color: #ffffff;
+        clip-path: polygon(80% 0%, 100% 30%, 100% 0);
+    }
+}
+
+@media (min-width: 1024px) {
+    body {
+        background: hsl(229, 57%, 11%) url("images/bg-desktop.png") no-repeat bottom left / contain;
+    }
+}
